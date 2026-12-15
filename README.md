@@ -1,8 +1,10 @@
+<img src="docs/images/logo.png" alt="Cisco Tech Support Analyzer" width="80">
+
 # Cisco Tech Support Analyzer
 
 Assess Cisco IOS and IOS XE switches and routers from saved `show tech-support` captures or read-only SSH sessions. Audit device health, inspect the exact CLI evidence behind every warning, explore parsed diagnostic tables, and export presentation-ready reports.
 
-[![Version](https://img.shields.io/badge/version-2.3.2-0078D4.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.3.3-0078D4.svg)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-555555.svg)](#download)
 [![License](https://img.shields.io/badge/license-Freeware-brightgreen.svg)](LICENSE.md)
 [![Developer](https://img.shields.io/badge/developer-Yash%20Nalawde-blue.svg)](#support-and-license)
@@ -17,11 +19,11 @@ Assess Cisco IOS and IOS XE switches and routers from saved `show tech-support` 
 *Dashboard is the opening workspace. Load a saved capture, connect over live SSH, or try the built-in sample switch to evaluate device health and trace prioritized findings.*
 
 > [!NOTE]
-> **What's New in v2.3.0**
+> **What's New in v2.3.3**
 > - **Auto-Update & Refined Upgrade Flow:** Non-blocking startup update checks with a title-bar `Update available` pill, optional background download of verified releases, and one-click install & restart.
 > - **Health Scorecard Dashboard:** Executive health status banner (`HEALTHY`, `ATTENTION REQUIRED`, `CRITICAL`), three at-a-glance health barometers, quick-stat KPI cards, and one-click `CLI Evidence` inspection.
 > - **Streamlined Capture Workspace:** Two-column offline log intake with file readiness indicators alongside automated Live SSH collection.
-> - **Presentation-Grade Reports & Multi-Platform Releases:** Upgraded PDF/Word/HTML/JSON exports and self-contained packages for Windows, macOS, and Linux.
+> - **Presentation-Grade Reports, Parser & UI Polish:** Upgraded PDF/Word/HTML/JSON exports, multi-column `show interfaces status err-disabled` parsing in Diagnostics Explorer, clean UTF-8 UI typography, and self-contained packages for Windows, macOS, and Linux.
 > - [View complete changes in the Changelog](CHANGELOG.md)
 
 ---
@@ -35,12 +37,12 @@ Choose the package for your operating system. All downloads are self-contained w
 
 | Platform | Architecture | Package | How to Start |
 | :--- | :---: | :--- | :--- |
-| **Windows** | x64 (Installer) | `CiscoTechSupportAnalyzer-2.3.2-win-x64-setup.exe` | Run the setup wizard; launches from the Start menu or optional Desktop shortcut. |
-| **Windows** | x64 (Portable) | `CiscoTechSupportAnalyzer-2.3.2-win-x64.zip` | Extract the ZIP to a folder and run `CiscoTechSupportAnalyzer.WPF.exe`. |
-| **macOS** | Apple Silicon (ARM64) | `CiscoTechSupportAnalyzer-2.3.2-osx-arm64.tar.gz` | Extract the archive and run `./TechSupport.Desktop` from Terminal. |
-| **macOS** | Intel (x64) | `CiscoTechSupportAnalyzer-2.3.2-osx-x64.tar.gz` | Extract the archive and run `./TechSupport.Desktop` from Terminal. |
-| **Linux** | x64 | `CiscoTechSupportAnalyzer-2.3.2-linux-x64.tar.gz` | Extract the archive and run `./TechSupport.Desktop`. |
-| **Linux** | ARM64 | `CiscoTechSupportAnalyzer-2.3.2-linux-arm64.tar.gz` | Extract the archive and run `./TechSupport.Desktop`. |
+| **Windows** | x64 (Installer) | `CiscoTechSupportAnalyzer-2.3.3-win-x64-setup.exe` | Run the setup wizard; launches from the Start menu or optional Desktop shortcut. |
+| **Windows** | x64 (Portable) | `CiscoTechSupportAnalyzer-2.3.3-win-x64.zip` | Extract the ZIP to a folder and run `CiscoTechSupportAnalyzer.WPF.exe`. |
+| **macOS** | Apple Silicon (ARM64) | `CiscoTechSupportAnalyzer-2.3.3-osx-arm64.tar.gz` | Extract the archive and run `./TechSupport.Desktop` from Terminal. |
+| **macOS** | Intel (x64) | `CiscoTechSupportAnalyzer-2.3.3-osx-x64.tar.gz` | Extract the archive and run `./TechSupport.Desktop` from Terminal. |
+| **Linux** | x64 | `CiscoTechSupportAnalyzer-2.3.3-linux-x64.tar.gz` | Extract the archive and run `./TechSupport.Desktop`. |
+| **Linux** | ARM64 | `CiscoTechSupportAnalyzer-2.3.3-linux-arm64.tar.gz` | Extract the archive and run `./TechSupport.Desktop`. |
 
 [View all available release packages and checksums](https://github.com/LazyAutomatar/CiscoTechSupportAnalyzer/releases)
 
@@ -64,8 +66,8 @@ You can test the complete workflow using the built-in sample capture before conn
 
 1. On **Dashboard**, select **Load sample capture**. The sample switch loads with pre-populated health metrics, barometers, and prioritized findings.
 2. Select **Review alerts** (or press <kbd>Ctrl</kbd> + <kbd>3</kbd>) and search for `Gi1/0/12`. Two warnings reference that port—one for err-disabled shutdown and one for a Power over Ethernet (PoE) fault.
-3. Click the PoE warning to open its detail overlay and select **Open in Raw Evidence**. The viewer jumps directly to the matching `show power inline` output showing `faulty`, `0.0` watts drawn, and `Short circuit`.
-4. Return to **Alerts** and inspect the err-disabled warning to confirm **BPDU Guard** as the shutdown cause with verified CLI evidence for both faults.
+3. Click the err-disabled warning to open its detail overlay and select **Open in Raw Evidence**. The viewer jumps directly to line 7 of `show interfaces status` showing `Gi1/0/12` in `err-disabled` state alongside **BPDU Guard** shutdown evidence.
+4. Return to **Alerts** and inspect the PoE warning to confirm the `Short circuit` inline power fault (`faulty`, `0.0` watts drawn) with verified CLI evidence for both faults.
 
 ---
 
@@ -106,12 +108,12 @@ If a capture produces **zero findings**, review **Reports → Evidence and cover
 
 In **Alerts**, filter by severity (`All`, `Critical`, `Warning`, `Info`) or search by interface, VLAN, rule ID, or command. Selecting any row opens the detail overlay with the triggered CLI snippet, potential impact, engineering observation, and verification commands.
 
-![PoE warning with the affected port, the source line and three commands to verify it](docs/images/sample-alert.jpg)
+![Err-disabled warning for Gi1/0/12 with the flagged CLI line, explanation, and four verification commands](docs/images/sample-alert.jpg)
 
 - **Verify timing:** An err-disabled status reflects the state at capture time, whereas syslog entries record historical events. Compare log timestamps against interface tables before escalating.
 - **Jump to raw evidence:** Click **Open in Raw Evidence** inside any alert card to open **Raw evidence** (<kbd>Ctrl</kbd> + <kbd>5</kbd>) scrolled directly to the matching command section and line number.
 
-![Raw Evidence viewer jumped directly to the show power inline output for Gi1/0/12](docs/images/sample-raw-evidence.png)
+![Raw Evidence viewer jumped directly to line 7 of show interfaces status for Gi1/0/12](docs/images/sample-raw-evidence.png)
 - **Hand off next checks:** Use **Copy summary** for ticket notes or **Copy checks** to copy read-only verification CLI commands for live device triage.
 
 ---
