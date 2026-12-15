@@ -26,7 +26,7 @@ publication credential.
 
 ## Application validation
 
-File: [`.github/workflows/validation.yml`](https://github.com/Majordean0303/CiscoTechSupportAnalyzer/blob/main/.github/workflows/validation.yml).
+File: `.github/workflows/validation.yml` (in the private source repository).
 
 | Setting | Value |
 | --- | --- |
@@ -58,7 +58,7 @@ new revision arrives. If using branch protection, select all three
 
 ## Build update packages
 
-File: [`.github/workflows/package.yml`](https://github.com/Majordean0303/CiscoTechSupportAnalyzer/blob/main/.github/workflows/package.yml).
+File: `.github/workflows/package.yml` (in the private source repository).
 
 On GitHub, open **Actions → Build update packages → Run workflow**, choose the
 source branch or tag, and supply:
