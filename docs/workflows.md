@@ -90,8 +90,10 @@ manifest job verifies hashes, required documents and archive paths. See
 
 Download the **release-assets-and-manifest** artifact from the completed run and
 extract it to an empty folder. Individual `package-<runtime>` artifacts are also
-available. Workflow artifacts expire according to repository retention settings;
-they are not durable public downloads and cannot be used directly as update-feed
+available. Per-runtime package artifacts are kept for 3 days and the final
+artifact for 14 days; validation evidence is kept for 7 days and its upload does
+not fail validation when the storage quota is full. Workflow artifacts
+are not durable public downloads and cannot be used directly as update-feed
 URLs. The manifest and `release-notes.md` contain only the selected version's
 entry from `CHANGELOG.md`. The complete changelog remains in the packages and
 the final artifact. If preview mode falls back to Unreleased, its notes are

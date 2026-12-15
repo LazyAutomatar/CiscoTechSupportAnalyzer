@@ -40,11 +40,13 @@ e. Third-party components: Components supplied under separate third-party or
    open-source licenses remain governed by those licenses. Nothing in this
    EULA restricts rights those licenses or mandatory law grant to you.
 
-3. OFFLINE ANALYSIS AND RESPONSIBLE USE
-The Software analyzes diagnostic captures supplied by you. It does not connect
-to managed devices, collect live telemetry, execute suggested commands, or make
-device configuration changes. Suggested checks must be evaluated and performed
-by an authorized operator outside the Software.
+3. LOCAL ANALYSIS, OPTIONAL LIVE SSH, AND RESPONSIBLE USE
+In offline mode, the Software analyzes diagnostic captures supplied by you
+without connecting to managed devices. On Windows, optional Read-Only Live SSH
+connects only when initiated by an authorized operator to execute non-disruptive
+read-only diagnostic commands and does not make device configuration changes.
+Suggested checks must be evaluated and performed by an authorized operator
+outside the Software.
 
 Findings are interpretations of a captured snapshot, not guarantees of live
 availability, complete coverage, security, or root cause. You are responsible
