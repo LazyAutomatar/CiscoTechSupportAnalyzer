@@ -107,7 +107,7 @@ Navigate to **Capture** (<kbd>Ctrl</kbd> + <kbd>2</kbd>) and choose your collect
 
 ![Capture workspace with the Log files tab: file list, Browse files, and the Analyze capture card](docs/images/sample-capture.png)
 
-- **Log files:** Select **Browse files** (or drop a file) to choose a `.txt`, `.log`, `.cfg` or `.zip` capture from a single device and collection session, then select **Analyze capture**. Captures up to 64 MiB and 500,000 lines are supported; split larger collections. A file with no supported Cisco command output is reported as **Not assessed**.
+- **Log files:** Select **Browse files** (on Windows and macOS, you can also drop a file) to choose a `.txt`, `.log`, `.cfg` or `.zip` capture from a single device and collection session, then select **Analyze capture**. Captures up to 64 MiB and 500,000 lines are supported; split larger collections. A file with no supported Cisco command output is reported as **Not assessed**.
 - **Live SSH:** Enter the switch IP or hostname, SSH port (`22`), username, password, and optional enable secret. Choose the targeted command set or a full `show tech-support`, then select **Run SSH assessment**. The first connection to a device remembers its SSH host key; if the key later changes, the connection is refused before credentials are sent (after a legitimate replacement, remove the device from `known_hosts.json` in `%AppData%\CiscoTechSupportAnalyzer` on Windows, `~/.config/CiscoTechSupportAnalyzer` on Linux or `~/Library/Application Support/CiscoTechSupportAnalyzer` on macOS). A command that does not finish in time is marked incomplete in the raw evidence.
 - **Required commands:** If you are collecting terminal output manually, open **Capture → Required commands** to copy the recommended commands.
 
