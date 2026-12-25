@@ -1,9 +1,11 @@
 # Preparing releases
 
-The WPF and Avalonia applications share the same manifest contract and explicit
-check/download/install flow. The WPF application stores only its update feed and
-startup-check preference in `wpf-update-preferences.json`; capture paths, capture
-contents and reports are never stored there. Startup checks are disabled by default.
+All packages are built from the same application. It stores its settings in
+`preferences.json`; capture paths, capture contents and reports are never stored
+there. When that file does not exist yet, the theme and update settings of the
+Windows app 2.4.0 are read from `wpf-theme.txt` and `wpf-update-preferences.json`.
+All packages check for updates at startup by default; the check can be turned off
+under **About & System** > **Update feed and settings**.
 
 The default public release repository is
 `LazyAutomatar/CiscoTechSupportAnalyzer`, exactly as supplied. The application
@@ -43,8 +45,8 @@ matching `## [X.Y.Z] - YYYY-MM-DD` entry to `CHANGELOG.md` and omit
 written to `release-notes.md`; the full changelog remains bundled separately.
 An explicit `-ReleaseNotesPath` may supply a standalone notes file instead.
 Do not pass the full changelog through that override.
-Every native package includes the README, EULA, license summary, changelog and
-documentation. The interactive Windows installer displays `EULA.txt`; silent
+Every native package includes the README, EULA, license summary, third-party
+notices, changelog and documentation. The interactive Windows installer displays `EULA.txt`; silent
 updates do not display the license page. These documents are also included in
 the final workflow artifact for publication alongside the binaries.
 
@@ -100,7 +102,8 @@ without offering a download. Equal and older versions never enable an update.
   Verified packages are kept under the user's local application data directory,
   `CiscoTechSupportAnalyzer/updates`. Changing the feed clears the install action.
   Completed downloads remain available on disk and may be deleted manually.
-- Check/download/install are separate actions. The Windows install action checks
+- Installing is always a separate action. The Windows app downloads an available
+  installer in the background by default. The Windows install action checks
   size, SHA-256 and PE format again while holding the verified file open through
   launch on Windows. Other packages are installed
   manually after closing the app. No update package is executed by the tests.

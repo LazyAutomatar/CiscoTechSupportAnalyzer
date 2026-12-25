@@ -80,7 +80,7 @@ the default in C# for a future build.
 The workflow builds `win-x64`, `linux-x64`, `linux-arm64`, `osx-x64` and
 `osx-arm64`, then generates a manifest using the actual package sizes and hashes.
 The Windows installer is preferred over its portable ZIP in the manifest.
-Each package contains the README, EULA, changelog and documentation folder.
+Each package contains the README, EULA, third-party notices, changelog and documentation folder.
 The final artifact also includes those documents beside the release assets.
 Missing package files fail artifact upload instead of producing a successful
 empty release bundle. Each build obfuscates the core and validates the transformed
@@ -138,9 +138,10 @@ unpublished for inspection; it never pushes the private source repository.
 The tag must exactly match the manifest's `releases/download/vX.Y.Z/` paths.
 Upload every package referenced by the manifest. Keep the EULA available with
 portable packages and the release. The interactive Windows installer displays
-the EULA; silent updates do not display its page. If a future release changes
-terms requiring fresh acceptance, distribute an interactive installer rather
-than relying on the current silent update flow.
+the EULA, and the ZIP carries the same text as `!READ-FIRST-TERMS.txt`. Silent
+updates do not display the page, so when the terms change, the first line of that
+version's changelog section says that installing the update means agreeing to the
+new terms, with a link.
 
 Until a public release containing `update_manifest.json` is published, the
 application reports the default feed as unavailable. A release older than or

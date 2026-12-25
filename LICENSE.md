@@ -15,7 +15,10 @@ complete terms and controls if this summary differs from them.
   Charging for your own consulting work is permitted.
 - Reverse engineering is restricted except where mandatory law permits it.
   Copyright and branding notices must be preserved.
-- Third-party components remain under their own licenses. The software is
+- For third-party parts and Microsoft .NET, the section with that name in EULA.txt applies.
+- Third-party components remain under their own licenses. The app
+  bundles fonts based on Selawik and Inconsolata (SIL Open Font License 1.1) and
+  a subset of Fluent System Icons (MIT). The software is
   provided without warranty, subject to the EULA and applicable law.
 
 Repository access or public availability of binaries does not make the

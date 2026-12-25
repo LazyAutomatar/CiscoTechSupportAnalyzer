@@ -8,6 +8,44 @@ and application versions follow [Semantic Versioning](https://semver.org/spec/v2
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-25
+
+Installing this update means you agree to the new terms: https://github.com/LazyAutomatar/CiscoTechSupportAnalyzer/blob/main/EULA.txt
+
+### Added
+- The Linux downloads include `install.sh`, which adds the app to the application menu for the current user, without `sudo` or a network connection. Run it again from a newer download to update. `uninstall.sh` removes the app and keeps your settings.
+- Every download includes `THIRD-PARTY-NOTICES.txt`, with the licence notices of the software and fonts made by others.
+- **About & System** and the README state that the app is not affiliated with or endorsed by Cisco.
+
+### Changed
+- The Windows app looks a little different: Windows, macOS and Linux now use the same app. All seven pages are still there, in the same order. The window background no longer shows the colours of your desktop, and text and buttons are drawn slightly differently. Your theme and update settings are kept.
+- On Windows, the program file is now called `CiscoTechSupportAnalyzer.exe`. The setup removes the old one and updates the Start menu entry, the desktop icon and an icon pinned to the taskbar. If you made another shortcut yourself, or use the ZIP, point it to the new name.
+- The macOS and Linux app now has the same interface as the Windows app: the same seven pages, sidebar, title bar, tables, alert details, wording and light and dark colours. Its previous separate layout was removed.
+- With it, macOS and Linux gain what only the Windows app had before, including read-only Live SSH and PDF and Word reports.
+- On macOS and Linux, the menu button is in the title bar, so the menu and the pages start directly under it.
+- The app bundles open fonts with the letter widths of Segoe UI and Consolas, so text and CLI output take the same space on every system.
+- The macOS and Linux app now checks for updates at startup by default, as the Windows app does. The check can be turned off under **About & System** > **Update feed and settings**. Updates are still installed by hand from the downloaded archive.
+- The message after copying raw evidence no longer mentions the Windows clipboard.
+- The release programs are built without the folder path of the build machine in them.
+- The app has a new logo, in the window, the menu entry, the program files and the README.
+- The licence agreement describes update checks, automatic downloads on Windows, Live SSH and the files the app keeps as they work now, and has a new section on software made by others and on Microsoft .NET.
+
+### Fixed
+- The Linux and macOS downloads now start right after extraction, without first having to mark the program as executable.
+- The line under the title of the empty Dashboard is aligned left.
+- On macOS and Linux, a saved **Dark** or **Light** theme is now shown at startup. Before, the desktop's own light or dark setting could replace it.
+- On Linux, exporting a report no longer replaces an existing file without asking when its name is typed without the extension.
+- Reports and raw evidence are saved as they were when the save was started, also when an analysis finishes while the save dialog is open. Before, an HTML report could carry the name of another capture.
+- A capture is no longer shown under the name of another file that was selected while it was being analyzed.
+- Large session logs no longer end the analysis with a time limit error, also when much other output follows the last interface. Most very long damaged lines in a log or a table no longer keep it busy for minutes.
+- The Dashboard no longer keeps the previous capture's memory figures after a capture without memory data is loaded.
+- Alert details left open are closed when another capture is loaded, instead of still showing the previous capture's finding.
+- On Linux, the log, known SSH host keys, preferences and downloaded updates are no longer written to the folder the app was started from when `~/.config` or `~/.local/share` is missing. A `CiscoTechSupportAnalyzer` folder already left there is not read or moved.
+- A Live SSH result is named after the host the run was started with, also when the host field is edited during the run.
+- Findings about weak passwords and SNMP communities no longer show the password or community in alerts, copied text and PDF, Word, HTML and JSON reports. Raw evidence and the full command output still contain the original lines.
+- PDF and Word reports say **Not measured** for the CPU load when the capture has no CPU figures, instead of 0%.
+- `uninstall.sh` on Linux also removes the libraries that were unpacked to `~/.net` at the first start.
+
 ## [2.4.0] - 2026-12-15
 
 ### Added

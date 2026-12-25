@@ -12,12 +12,15 @@ Inno Setup 6 on Windows. Only publication needs GitHub CLI (`gh auth login`).
 | `publish-all.ps1` | Build selected platforms, generate notes/manifest and verify release assets |
 | `publish-all.bat`, `publish-all.sh` | Forward arguments and exit status to the PowerShell build wrapper |
 | `scripts/package.ps1` | Build one protected runtime archive; optional Windows installer |
+| `scripts/create-tar-archive.ps1` | Write the Linux and macOS `.tar.gz` with the program marked executable, also when built on Windows |
+| `scripts/copy-linux-installer.ps1` | Add `install.sh`, `uninstall.sh`, the app icon and the file list to a Linux package folder |
+| `scripts/test-linux-installer.sh` | Check install, update and uninstall in temporary home folders; run by `test-release-scripts.ps1` on Linux |
 | `scripts/protect-core.ps1` | Transform the core with the pinned local Obfuscar tool before bundling |
 | `scripts/test-protected-core.ps1` | Check transformed metadata and run core tests against that assembly |
 | `scripts/get-release-notes.ps1` | Extract an exact changelog version; preview fallback is explicit |
 | `scripts/create-update-manifest.ps1` | Generate package hashes, sizes, URLs and matching release notes |
-| `scripts/copy-release-docs.ps1` | Copy the EULA, README, changelog, security notes and guides |
-| `scripts/verify-release-assets.ps1` | Verify manifest binding, hashes/sizes, archive paths, docs and source/symbol exclusion |
+| `scripts/copy-release-docs.ps1` | Copy the EULA, third-party notices, README, changelog, security notes and guides |
+| `scripts/verify-release-assets.ps1` | Verify manifest binding, hashes/sizes, archive paths, docs, source/symbol exclusion, that the Linux/macOS program is executable and that Linux archives hold the executable install scripts |
 | `scripts/publish-release.ps1` | Preview verified uploads; `-ConfirmPublish` creates and publishes a checked draft |
 
 ## Local builds
@@ -50,6 +53,16 @@ Normal CI uses committed NuGet lock files and fails on dependency drift or audit
 errors. For an intentional dependency upgrade, run `dotnet restore
 CiscoTechSupportAnalyzer.sln --force-evaluate` locally, review and commit the lock
 changes, then rerun validation. Do not disable locked restore to fix CI.
+
+## Linux install scripts
+
+The Linux archives contain `install.sh` and `uninstall.sh` from `packaging/linux`;
+the macOS archives do not. `./install.sh` installs for the current user, without
+`sudo` or network access, into `~/.local/opt/ciscotechsupportanalyzer`, with the
+command `~/.local/bin/ciscotechsupportanalyzer` and a menu entry and icon under
+`XDG_DATA_HOME` (default `~/.local/share`). Run it again from a newer download to
+update, and run `uninstall.sh` to remove it; settings stay. Both refuse to run
+with `sudo`, and stop while the installed app is running.
 
 ## Publish later
 

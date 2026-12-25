@@ -1,9 +1,32 @@
 # Security and distribution
 
-Analysis runs locally in C#/.NET. Capture contents are not uploaded by the app.
-Only an explicit update check/download, or a saved startup-check preference,
-contacts the configured update feed. Reports can contain sensitive device data;
-review exported files before sharing them.
+Analysis runs on your computer in C#/.NET. The app does not upload captures,
+findings or reports. Reports can contain sensitive device data; review exported
+files before sharing them.
+
+## When the app uses the network
+
+- **Update check.** On Windows, Linux and macOS the app checks the configured
+  update feed shortly after it starts. This is on by default and can be turned
+  off under **About & System** > **Update feed and settings**. The server
+  receives ordinary web request data, including your IP address and the app
+  version.
+- **Update download.** The Windows app downloads an available installer in the
+  background by default; this can be turned off in the same place. The Linux and
+  macOS app downloads a package when you ask it to, or in the background if you
+  turn that on. Nothing is installed without an action from you.
+- **Live SSH.** On Windows, Linux and macOS the app connects to the device you
+  enter when you start an SSH assessment, and runs diagnostic commands that do
+  not change the configuration. It remembers each device's SSH host key on first
+  connection and refuses a changed key before credentials are sent.
+
+## Files the app keeps
+
+Settings, a log file, the remembered SSH host keys (`known_hosts.json`) and
+downloaded update packages are stored in your user profile: under `%AppData%`
+and `%LocalAppData%` on Windows, `~/.config` and `~/.local/share` on Linux, and
+`~/Library/Application Support` on macOS, in a `CiscoTechSupportAnalyzer`
+folder. Captures and reports are saved only when you save or export them.
 
 ## Protecting the offline core
 
@@ -29,9 +52,10 @@ or private keys in either public or obfuscated code.
 ## Input, exports and updates
 
 - Capture reads reject files over 64 MiB, decoded text over 32 Mi characters,
-  lines over 128 Ki characters, over 500,000 lines or over 4,096 sections.
-  Parser regular expressions have time limits. These bounds reduce resource
-  exhaustion risk; this is not a sandbox for hostile native dependencies.
+  lines over 128 Ki characters, over 500,000 lines or over 4,096 sections. Many
+  parser searches also have a time limit, but not all of them. These bounds
+  reduce the risk of resource exhaustion; this is not a sandbox for hostile
+  native dependencies.
 - HTML exports escape capture text and restrict active content with a CSP.
 - Updates require HTTPS, size/hash/type checks and restricted redirect hosts.
   Local manifests must use absolute local paths; UNC/device paths are rejected.
@@ -46,6 +70,9 @@ or private keys in either public or obfuscated code.
 
 ## Reporting an issue
 
-Use the private source repository's security reporting channel if enabled, or
-contact the maintainer privately. Provide the version, platform and minimal
-redacted reproduction. Do not post credentials or customer captures publicly.
+Do not report a security problem in a public issue. If the
+[public repository](https://github.com/LazyAutomatar/CiscoTechSupportAnalyzer/security)
+offers **Report a vulnerability**, use it; otherwise contact the maintainer
+privately through [LinkedIn](https://www.linkedin.com/in/yash-nalawde). Give the
+version, the platform and a minimal redacted way to reproduce it. Do not post
+credentials or customer captures.

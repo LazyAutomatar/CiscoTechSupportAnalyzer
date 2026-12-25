@@ -4,7 +4,7 @@
 
 Assess Cisco IOS and IOS XE switches and routers from saved `show tech-support` captures or read-only SSH sessions. Audit device health, inspect the exact CLI evidence behind every warning, explore parsed diagnostic tables, and export presentation-ready reports.
 
-[![Version](https://img.shields.io/badge/version-2.4.0-0078D4.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.5.0-0078D4.svg)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-555555.svg)](#download)
 [![License](https://img.shields.io/badge/license-Freeware-brightgreen.svg)](LICENSE.md)
 [![Developer](https://img.shields.io/badge/developer-Yash%20Nalawde-blue.svg)](#support-and-license)
@@ -16,15 +16,15 @@ Assess Cisco IOS and IOS XE switches and routers from saved `show tech-support` 
 
 ![Sample switch dashboard showing health scorecard, barometers, and prioritized findings](docs/images/sample-dashboard.jpg)
 
-*Dashboard is the opening workspace. Load a saved capture, connect over live SSH, or try the built-in sample switch to evaluate device health and trace prioritized findings.*
+*Dashboard is the opening workspace. Load a saved capture, connect over live SSH, or try the built-in sample switch to evaluate device health and trace prioritized findings. The screenshots here are from the Linux app; the Windows and macOS apps have the same pages.*
 
 > [!NOTE]
-> **What's New in v2.4.0**
-> - **More accurate findings:** crash and core files are flagged with their real size, MAC flaps are detected with IOS XE millisecond and time-zone timestamps, and a header-only switchover history no longer raises a warning.
-> - **Honest results for the wrong file:** a capture with no supported Cisco command output is shown as **Not assessed** instead of healthy, and very large or oversized files are handled within clear limits.
-> - **Safer SSH:** the first connection to a device remembers its host key, and a changed key is refused before any credentials are sent.
-> - **Theme and readability:** choose **System**, **Dark** or **Light** (remembered between launches), with severity colours and text contrast that work in both themes.
-> - **Leaner exports:** HTML and JSON reports can leave out the full command output.
+> **What's New in v2.5.0**
+> - **One app on every platform:** macOS and Linux now have the same seven pages as Windows, with read-only Live SSH and PDF and Word reports.
+> - **New look on Windows:** the Windows app looks a little different, because all three systems now use the same app. Your theme and update settings are kept.
+> - **Easier on Linux and macOS:** the downloads start right after extraction, and on Linux `install.sh` adds the app to your application menu.
+> - **Fixes:** large session logs no longer end the analysis with a time limit error, and a saved report keeps the content and name it had when you chose to save it.
+> - **Licence notices:** every download includes [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 > - [View complete changes in the Changelog](CHANGELOG.md)
 
 ---
@@ -36,21 +36,46 @@ Assess Cisco IOS and IOS XE switches and routers from saved `show tech-support` 
 
 Choose the package for your operating system. All downloads are self-contained with no separate runtime installation required.
 
+By downloading or using Cisco Tech Support Analyzer you agree to its [terms](EULA.txt).
+
 | Platform | Architecture | Package | How to Start |
 | :--- | :---: | :--- | :--- |
-| **Windows** | x64 (Installer) | `CiscoTechSupportAnalyzer-2.4.0-win-x64-setup.exe` | Run the setup wizard; launches from the Start menu or optional Desktop shortcut. |
-| **Windows** | x64 (Portable) | `CiscoTechSupportAnalyzer-2.4.0-win-x64.zip` | Extract the ZIP to a folder and run `CiscoTechSupportAnalyzer.WPF.exe`. |
-| **macOS** | Apple Silicon (ARM64) | `CiscoTechSupportAnalyzer-2.4.0-osx-arm64.tar.gz` | Extract the archive and run `./TechSupport.Desktop` from Terminal. |
-| **macOS** | Intel (x64) | `CiscoTechSupportAnalyzer-2.4.0-osx-x64.tar.gz` | Extract the archive and run `./TechSupport.Desktop` from Terminal. |
-| **Linux** | x64 | `CiscoTechSupportAnalyzer-2.4.0-linux-x64.tar.gz` | Extract the archive and run `./TechSupport.Desktop`. |
-| **Linux** | ARM64 | `CiscoTechSupportAnalyzer-2.4.0-linux-arm64.tar.gz` | Extract the archive and run `./TechSupport.Desktop`. |
+| **Windows** | x64 (Installer) | `CiscoTechSupportAnalyzer-2.5.0-win-x64-setup.exe` | Run the setup wizard; launches from the Start menu or optional Desktop shortcut. |
+| **Windows** | x64 (Portable) | `CiscoTechSupportAnalyzer-2.5.0-win-x64.zip` | Extract the ZIP to a folder and run `CiscoTechSupportAnalyzer.exe`. |
+| **macOS** | Apple Silicon (ARM64) | `CiscoTechSupportAnalyzer-2.5.0-osx-arm64.tar.gz` | Extract the archive into its own folder and run `./TechSupport.Desktop` from Terminal. |
+| **macOS** | Intel (x64) | `CiscoTechSupportAnalyzer-2.5.0-osx-x64.tar.gz` | Extract the archive into its own folder and run `./TechSupport.Desktop` from Terminal. |
+| **Linux** | x64 | `CiscoTechSupportAnalyzer-2.5.0-linux-x64.tar.gz` | Extract the archive into its own folder and run `./TechSupport.Desktop`, or [add it to the application menu](#install-on-linux). |
+| **Linux** | ARM64 | `CiscoTechSupportAnalyzer-2.5.0-linux-arm64.tar.gz` | Extract the archive into its own folder and run `./TechSupport.Desktop`, or [add it to the application menu](#install-on-linux). |
 
 [View all available release packages and checksums](https://github.com/LazyAutomatar/CiscoTechSupportAnalyzer/releases)
 
 > [!TIP]
 > - **Appearance & Navigation:** The title bar **Theme** button cycles System, Dark and Light; the choice is remembered. Use <kbd>Ctrl</kbd> + <kbd>1</kbd> through <kbd>Ctrl</kbd> + <kbd>6</kbd> to jump between Dashboard, Capture, Alerts, Diagnostics Explorer, Raw Evidence, and Reports.
-> - **Windows SmartScreen:** If Windows prompts on an unsigned local/community installer, choose *More info → Run anyway*.
-> - **About & Updates:** Open **About & System** in the sidebar footer to view build details, check the release feed for updates, and browse the bundled offline changelog.
+> - **About & Updates:** Open **About & System** in the sidebar footer to view build details, check the release feed for updates, and browse the bundled offline changelog. The app checks for updates when it starts, and the Windows app also downloads a new installer in the background; both can be turned off under **Update feed and settings**. Nothing is installed without your action.
+
+> [!IMPORTANT]
+> **The Windows files of version 2.5.0 are not signed**, so Windows cannot confirm who published them and may warn you. Before you run a file, compare its SHA-256 with the one on the [release page](https://github.com/LazyAutomatar/CiscoTechSupportAnalyzer/releases); in PowerShell: `Get-FileHash .\CiscoTechSupportAnalyzer-2.5.0-win-x64-setup.exe`. If they differ, delete the file.
+>
+> The macOS files are not notarized by Apple, so macOS may refuse to start them at first.
+
+---
+
+## Install on Linux
+
+The Linux download includes `install.sh`, which adds the app to your application menu. Extract the archive into its own folder and run the script there, without `sudo`. No network connection is needed.
+
+```bash
+mkdir analyzer
+tar -xzf CiscoTechSupportAnalyzer-*-linux-*.tar.gz -C analyzer
+./analyzer/install.sh
+```
+
+It installs for your user only: the app in `~/.local/opt/ciscotechsupportanalyzer`, the command `ciscotechsupportanalyzer` in `~/.local/bin`, and a menu entry with an icon. If `~/.local/bin` is not in your `PATH`, the script tells you what to add.
+
+- **Update:** close the app, then run `install.sh` from the newer download. It stops if you have saved a file of your own in the app folder, and asks you to move it first.
+- **Remove:** run `~/.local/opt/ciscotechsupportanalyzer/uninstall.sh`. Your settings, known SSH host keys and logs stay in `~/.config/CiscoTechSupportAnalyzer` and `~/.local/share/CiscoTechSupportAnalyzer`.
+
+Running `./TechSupport.Desktop` straight from the extracted folder still works without installing.
 
 ---
 
@@ -79,7 +104,7 @@ Navigate to **Capture** (<kbd>Ctrl</kbd> + <kbd>2</kbd>) and choose your collect
 ![Capture workspace with the Log files tab: file list, Browse files, and the Analyze capture card](docs/images/sample-capture.png)
 
 - **Log files:** Select **Browse files** (or drop a file) to choose a `.txt`, `.log`, `.cfg` or `.zip` capture from a single device and collection session, then select **Analyze capture**. Captures up to 64 MiB and 500,000 lines are supported; split larger collections. A file with no supported Cisco command output is reported as **Not assessed**.
-- **Live SSH:** Enter the switch IP or hostname, SSH port (`22`), username, password, and optional enable secret. Choose the targeted command set or a full `show tech-support`, then select **Run SSH assessment**. The first connection to a device remembers its SSH host key; if the key later changes, the connection is refused before credentials are sent (remove the device from `%AppData%\CiscoTechSupportAnalyzer\known_hosts.json` after a legitimate replacement). A command that does not finish in time is marked incomplete in the raw evidence.
+- **Live SSH:** Enter the switch IP or hostname, SSH port (`22`), username, password, and optional enable secret. Choose the targeted command set or a full `show tech-support`, then select **Run SSH assessment**. The first connection to a device remembers its SSH host key; if the key later changes, the connection is refused before credentials are sent (after a legitimate replacement, remove the device from `known_hosts.json` in `%AppData%\CiscoTechSupportAnalyzer` on Windows, `~/.config/CiscoTechSupportAnalyzer` on Linux or `~/Library/Application Support/CiscoTechSupportAnalyzer` on macOS). A command that does not finish in time is marked incomplete in the raw evidence.
 - **Required commands:** If you are collecting terminal output manually, open **Capture → Required commands** to copy the recommended commands.
 
 > [!IMPORTANT]
@@ -148,7 +173,7 @@ Open **Reports** (<kbd>Ctrl</kbd> + <kbd>6</kbd>) to review **Evidence and cover
 
 > [!CAUTION]
 > **Sanitize before external sharing:**
-> By default, HTML and JSON exports include the full captured command sections. Clear **Include full command output in HTML and JSON exports** on the Reports page to keep only findings and their evidence excerpts. If your capture contains `show running-config`, review and redact credentials or sensitive site details before distributing externally.
+> By default, HTML and JSON exports include the full captured command sections. Clear **Include full command output in HTML and JSON exports** on the Reports page to keep only the findings with their evidence excerpts and the parsed tables, which include log messages. If your capture contains `show running-config`, review and redact credentials or sensitive site details before distributing externally.
 
 <details>
 <summary><b>See the first page of the sample PDF</b></summary>
@@ -165,6 +190,8 @@ Open **Reports** (<kbd>Ctrl</kbd> + <kbd>6</kbd>) to review **Evidence and cover
 
 Cisco Tech Support Analyzer is closed-source freeware created and maintained by **Yash Nalawde**. Personal and commercial use and redistribution of unmodified official packages are permitted under the terms of the [EULA](EULA.txt) and [License](LICENSE.md).
 
-- **Bug Reports & Feature Requests:** Include the application version, finding title, command name, and a short redacted CLI excerpt. [GitHub Issues](https://github.com/LazyAutomatar/CiscoTechSupportAnalyzer/issues) · [Security Reporting](SECURITY.md) · [Changelog](CHANGELOG.md)
+- **Bug Reports & Feature Requests:** Include the application version, finding title, command name, and a short redacted CLI excerpt. [GitHub Issues](https://github.com/LazyAutomatar/CiscoTechSupportAnalyzer/issues) · [Security Reporting](SECURITY.md) · [Changelog](CHANGELOG.md) · [Third-party notices](THIRD-PARTY-NOTICES.txt)
 - **Connect & Contribute:** Want to collaborate, share real-world Cisco diagnostic edge cases, or contribute ideas to the project? Reach out directly via [LinkedIn](https://www.linkedin.com/in/yash-nalawde), connect on [GitHub](https://github.com/LazyAutomatar), or open a discussion/issue in the repository.
 - **Support the Project:** [Buy Me a Coffee](https://buymeacoffee.com/yashn0303)
+
+Cisco, IOS and Catalyst are trademarks or registered trademarks of Cisco Systems, Inc. and/or its affiliates. This app is not affiliated with or endorsed by Cisco.

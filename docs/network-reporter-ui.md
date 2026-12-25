@@ -2,14 +2,20 @@
 
 Reference: `Majordean0303/Network-Health-Reporter` main at
 `3e1549f6870f59de3ad5287fe03dd6053ef2647b` (including the v2.2.0 UI fixes).
-This application remains C#/.NET 10 and Avalonia; no Python UI is introduced.
+This application remains C#/.NET; no Python UI is introduced.
+
+Windows, macOS and Linux packages are built from the Avalonia project. The earlier
+Windows (WPF) project is no longer packaged; it stays because the Avalonia project compiles the view models, models and services of the WPF project
+and has its own XAML for the same seven pages. `PageParityTests` fails when a
+page's text, commands, bindings or table columns differ between the two, so change
+both pages together.
 
 | Reference fix | Analyzer implementation |
 | --- | --- |
-| Title-bar spacing and native window controls | 38px title bar; macOS leading and Windows trailing clearance; compact 28px actions |
-| Zoom controls and drag conflicts | Dedicated drag/double-tap title region, isolated zoom actions, Ctrl +/-/0, 70–150% scale |
-| Small/high-DPI display sizing | Physical working area converted to logical units, window fitted to screen; panels stack based on available width after zoom |
-| Theme contrast and bundled typography | Dynamic light/dark brushes, explicit hover/pressed accent foregrounds, Inter font, System/Light/Dark selection |
+| Title-bar spacing and native window controls | 48px title bar; macOS leading and Windows trailing clearance; compact 28px actions; own window buttons on Linux |
+| Zoom controls and drag conflicts | Dedicated drag/double-tap title region; Ctrl +/-/0 for 70–150% scale in the Avalonia app |
+| Small/high-DPI display sizing | Physical working area converted to logical units, window fitted to screen; sidebar collapses to icons based on available width after zoom |
+| Theme contrast and bundled typography | Dynamic light/dark brushes, explicit hover/pressed accent foregrounds, bundled fonts with Segoe UI and Consolas letter widths in the Avalonia app, System/Light/Dark selection |
 | Rounded badges and grouped actions | Theme-aware badges, responsive toolbars and finding status labels |
 | Table readability and long names | Star-sized resizable columns with minimum widths, automatic row heights, wrapped text and horizontal scrolling |
 | Full empty state | Entire finding layout hidden when no findings match; guidance points to coverage |
