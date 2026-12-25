@@ -22,7 +22,7 @@ files before sharing them.
 
 ## Files the app keeps
 
-Settings, a log file, the remembered SSH host keys (`known_hosts.json`) and
+Settings, the optional report branding (names and logo), a log file, the remembered SSH host keys (`known_hosts.json`) and
 downloaded update packages are stored in your user profile: under `%AppData%`
 and `%LocalAppData%` on Windows, `~/.config` and `~/.local/share` on Linux, and
 `~/Library/Application Support` on macOS, in a `CiscoTechSupportAnalyzer`
@@ -60,6 +60,8 @@ or private keys in either public or obfuscated code.
 - Updates require HTTPS, size/hash/type checks and restricted redirect hosts.
   Local manifests must use absolute local paths; UNC/device paths are rejected.
   The Windows installer is reverified while holding a file handle through launch.
+  On Linux and macOS the package is verified again and exactly those bytes are
+  unpacked; links and paths outside the package are refused.
 - SHA-256 proves consistency with the selected manifest, **not publisher
   identity**. Someone controlling that feed can replace both hashes and files.
   Authenticode signing and macOS notarization are not configured. Use a trusted

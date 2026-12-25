@@ -4,7 +4,7 @@
 
 Assess Cisco IOS and IOS XE switches and routers from saved `show tech-support` captures or read-only SSH sessions. Audit device health, inspect the exact CLI evidence behind every warning, explore parsed diagnostic tables, and export presentation-ready reports.
 
-[![Version](https://img.shields.io/badge/version-2.5.0-0078D4.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.6.0-0078D4.svg)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-555555.svg)](#download)
 [![License](https://img.shields.io/badge/license-Freeware-brightgreen.svg)](LICENSE.md)
 [![Developer](https://img.shields.io/badge/developer-Yash%20Nalawde-blue.svg)](#support-and-license)
@@ -19,8 +19,12 @@ Assess Cisco IOS and IOS XE switches and routers from saved `show tech-support` 
 *Dashboard is the opening workspace. Load a saved capture, connect over live SSH, or try the built-in sample switch to evaluate device health and trace prioritized findings. The screenshots here are from the Linux app; the Windows and macOS apps have the same pages.*
 
 > [!NOTE]
-> **What's New in v2.5.0**
-> - **One app on every platform:** macOS and Linux now have the same seven pages as Windows, with read-only Live SSH and PDF and Word reports.
+> **What's New in v2.6**
+> - **Updates on every system:** on Linux and macOS, the app now installs an update itself, as on Windows. Install this version by hand once more; after that, use **Download & install update**.
+> - **Your name on the reports:** add your organization, site, engineer and logo to the PDF, Word and HTML reports.
+> - **A clearer Reports page:** the export buttons come first, missing commands are easy to see, and the security posture is a table with a coloured status per line.
+> - **2.5.1:** the pages look the same while no capture is loaded, and the theme button is simpler. On Linux, the window buttons fit the title bar, and the app's icon appears or changes right after `install.sh`.
+> - **2.5.0, one app on every platform:** macOS and Linux now have the same seven pages as Windows, with read-only Live SSH and PDF and Word reports.
 > - **New look on Windows:** the Windows app looks a little different, because all three systems now use the same app. Your theme and update settings are kept.
 > - **Easier on Linux and macOS:** the downloads start right after extraction, and on Linux `install.sh` adds the app to your application menu.
 > - **Fixes:** large session logs no longer end the analysis with a time limit error, and a saved report keeps the content and name it had when you chose to save it.
@@ -40,21 +44,21 @@ By downloading or using Cisco Tech Support Analyzer you agree to its [terms](EUL
 
 | Platform | Architecture | Package | How to Start |
 | :--- | :---: | :--- | :--- |
-| **Windows** | x64 (Installer) | `CiscoTechSupportAnalyzer-2.5.0-win-x64-setup.exe` | Run the setup wizard; launches from the Start menu or optional Desktop shortcut. |
-| **Windows** | x64 (Portable) | `CiscoTechSupportAnalyzer-2.5.0-win-x64.zip` | Extract the ZIP to a folder and run `CiscoTechSupportAnalyzer.exe`. |
-| **macOS** | Apple Silicon (ARM64) | `CiscoTechSupportAnalyzer-2.5.0-osx-arm64.tar.gz` | Extract the archive into its own folder and run `./TechSupport.Desktop` from Terminal. |
-| **macOS** | Intel (x64) | `CiscoTechSupportAnalyzer-2.5.0-osx-x64.tar.gz` | Extract the archive into its own folder and run `./TechSupport.Desktop` from Terminal. |
-| **Linux** | x64 | `CiscoTechSupportAnalyzer-2.5.0-linux-x64.tar.gz` | Extract the archive into its own folder and run `./TechSupport.Desktop`, or [add it to the application menu](#install-on-linux). |
-| **Linux** | ARM64 | `CiscoTechSupportAnalyzer-2.5.0-linux-arm64.tar.gz` | Extract the archive into its own folder and run `./TechSupport.Desktop`, or [add it to the application menu](#install-on-linux). |
+| **Windows** | x64 (Installer) | `CiscoTechSupportAnalyzer-2.6.0-win-x64-setup.exe` | Run the setup wizard; launches from the Start menu or optional Desktop shortcut. |
+| **Windows** | x64 (Portable) | `CiscoTechSupportAnalyzer-2.6.0-win-x64.zip` | Extract the ZIP to a folder and run `CiscoTechSupportAnalyzer.exe`. |
+| **macOS** | Apple Silicon (ARM64) | `CiscoTechSupportAnalyzer-2.6.0-osx-arm64.tar.gz` | Extract the archive into its own folder and run `./TechSupport.Desktop` from Terminal. |
+| **macOS** | Intel (x64) | `CiscoTechSupportAnalyzer-2.6.0-osx-x64.tar.gz` | Extract the archive into its own folder and run `./TechSupport.Desktop` from Terminal. |
+| **Linux** | x64 | `CiscoTechSupportAnalyzer-2.6.0-linux-x64.tar.gz` | Extract the archive into its own folder and run `./TechSupport.Desktop`, or [add it to the application menu](#install-on-linux). |
+| **Linux** | ARM64 | `CiscoTechSupportAnalyzer-2.6.0-linux-arm64.tar.gz` | Extract the archive into its own folder and run `./TechSupport.Desktop`, or [add it to the application menu](#install-on-linux). |
 
 [View all available release packages and checksums](https://github.com/LazyAutomatar/CiscoTechSupportAnalyzer/releases)
 
 > [!TIP]
-> - **Appearance & Navigation:** The title bar **Theme** button cycles System, Dark and Light; the choice is remembered. Use <kbd>Ctrl</kbd> + <kbd>1</kbd> through <kbd>Ctrl</kbd> + <kbd>6</kbd> to jump between Dashboard, Capture, Alerts, Diagnostics Explorer, Raw Evidence, and Reports.
-> - **About & Updates:** Open **About & System** in the sidebar footer to view build details, check the release feed for updates, and browse the bundled offline changelog. The app checks for updates when it starts, and the Windows app also downloads a new installer in the background; both can be turned off under **Update feed and settings**. Nothing is installed without your action.
+> - **Appearance & Navigation:** The theme button in the title bar cycles **System**, **Dark** and **Light**; the choice is remembered. Use <kbd>Ctrl</kbd> + <kbd>1</kbd> through <kbd>Ctrl</kbd> + <kbd>6</kbd> to jump between Dashboard, Capture, Alerts, Diagnostics Explorer, Raw Evidence, and Reports.
+> - **About & Updates:** Open **About & System** in the sidebar footer to view build details, check the release feed for updates, and browse the bundled offline changelog. The app checks for updates when it starts, and the Windows app also downloads a new installer in the background; both can be turned off under **Update feed and settings**. An update is installed on Windows, Linux and macOS when you select **Download & install update**; nothing is installed without your action.
 
 > [!IMPORTANT]
-> **The Windows files of version 2.5.0 are not signed**, so Windows cannot confirm who published them and may warn you. Before you run a file, compare its SHA-256 with the one on the [release page](https://github.com/LazyAutomatar/CiscoTechSupportAnalyzer/releases); in PowerShell: `Get-FileHash .\CiscoTechSupportAnalyzer-2.5.0-win-x64-setup.exe`. If they differ, delete the file.
+> **The Windows files of version 2.6.0 are not signed**, so Windows cannot confirm who published them and may warn you. Before you run a file, compare its SHA-256 with the one on the [release page](https://github.com/LazyAutomatar/CiscoTechSupportAnalyzer/releases); in PowerShell: `Get-FileHash .\CiscoTechSupportAnalyzer-2.6.0-win-x64-setup.exe`. If they differ, delete the file.
 >
 > The macOS files are not notarized by Apple, so macOS may refuse to start them at first.
 
@@ -72,7 +76,7 @@ tar -xzf CiscoTechSupportAnalyzer-*-linux-*.tar.gz -C analyzer
 
 It installs for your user only: the app in `~/.local/opt/ciscotechsupportanalyzer`, the command `ciscotechsupportanalyzer` in `~/.local/bin`, and a menu entry with an icon. If `~/.local/bin` is not in your `PATH`, the script tells you what to add.
 
-- **Update:** close the app, then run `install.sh` from the newer download. It stops if you have saved a file of your own in the app folder, and asks you to move it first.
+- **Update:** open **About & System**, select **Check for Updates** and then **Download & install update**. You can also close the app and run `install.sh` from a newer download. It stops if you have saved a file of your own in the app folder, and asks you to move it first.
 - **Remove:** run `~/.local/opt/ciscotechsupportanalyzer/uninstall.sh`. Your settings, known SSH host keys and logs stay in `~/.config/CiscoTechSupportAnalyzer` and `~/.local/share/CiscoTechSupportAnalyzer`.
 
 Running `./TechSupport.Desktop` straight from the extracted folder still works without installing.
@@ -162,7 +166,9 @@ Open **Diagnostics Explorer** (<kbd>Ctrl</kbd> + <kbd>4</kbd>) to inspect operat
 
 ## Reports
 
-Open **Reports** (<kbd>Ctrl</kbd> + <kbd>6</kbd>) to review **Evidence and coverage** and export finished handovers:
+Open **Reports** (<kbd>Ctrl</kbd> + <kbd>6</kbd>) to export finished handovers and review **Evidence and coverage** and the **Security and Layer 2 audit posture**:
+
+![Reports page with the four export buttons, the report branding with an example logo, and the list of missing commands](docs/images/sample-reports-page.png)
 
 | Deliverable | Format | Use Case |
 | :--- | :---: | :--- |
@@ -171,6 +177,8 @@ Open **Reports** (<kbd>Ctrl</kbd> + <kbd>6</kbd>) to review **Evidence and cover
 | **Standalone HTML** | `.html` | Self-contained browser-readable report for easy offline sharing and quick evidence navigation. |
 | **Structured JSON** | `.json` | Machine-readable export for ticket automation, SIEM/CMDB workflows, or custom internal tooling. |
 
+**Add your branding (optional):** under **Report identity and branding** on the same page, enter an organization, a site and an assessing engineer, and select a logo (PNG, JPEG, BMP or WebP, up to 10 MB). They appear at the top of the PDF, Word and HTML reports, and the organization also in the page header of PDF and Word. The app remembers them on your computer. JSON exports do not contain them.
+
 > [!CAUTION]
 > **Sanitize before external sharing:**
 > By default, HTML and JSON exports include the full captured command sections. Clear **Include full command output in HTML and JSON exports** on the Reports page to keep only the findings with their evidence excerpts and the parsed tables, which include log messages. If your capture contains `show running-config`, review and redact credentials or sensitive site details before distributing externally.
@@ -178,7 +186,7 @@ Open **Reports** (<kbd>Ctrl</kbd> + <kbd>6</kbd>) to review **Evidence and cover
 <details>
 <summary><b>See the first page of the sample PDF</b></summary>
 
-![Sample PDF showing the switch identity, warning counts, memory, storage and configuration checks](docs/images/sample-report.png)
+![First page of the sample PDF with an example logo and organization, the warning counts, the switch identity, memory and storage](docs/images/sample-report.png)
 
 </details>
 

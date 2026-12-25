@@ -97,18 +97,26 @@ without offering a download. Equal and older versions never enable an update.
 - An absolute local JSON manifest is also supported; UNC/device paths are rejected. Its package URLs must use
   HTTPS; it does not enable loading or executing a local binary.
 - The manifest is limited to 1 MB, downloads to 3 GB; checks time out after one
-  minute and downloads after ten minutes. OS/default proxy settings are used.
+  minute and downloads when no data arrives for a minute. OS/default proxy settings are used.
 - Cancellation or a failed download removes that operation's partial directory.
   Verified packages are kept under the user's local application data directory,
   `CiscoTechSupportAnalyzer/updates`. Changing the feed clears the install action.
-  Completed downloads remain available on disk and may be deleted manually.
+  Completed downloads remain on disk and may be deleted manually; after an install
+  on Linux or macOS the app removes them.
 - Installing is always a separate action. The Windows app downloads an available
   installer in the background by default. The Windows install action checks
   size, SHA-256 and PE format again while holding the verified file open through
-  launch on Windows. Other packages are installed
-  manually after closing the app. No update package is executed by the tests.
-- Preferences are stored only when Save is selected, in the same application data
-  area as `preferences.json`; capture paths, contents and reports are excluded.
+  launch on Windows.
+- On Linux and macOS the install action checks size and SHA-256 again and unpacks
+  exactly those bytes. Links, paths outside the package and a program for another
+  system are refused. A small script then waits until the app has closed. An app
+  installed with `install.sh` is updated by the `install.sh` of the new package;
+  in any other folder each file of the package is replaced, and all of them are put
+  back if one fails. The script opens the app again and removes the download. A
+  reason for a failure is shown at the next start. ZIP packages are installed
+  manually after closing the app.
+- Update settings are stored in `preferences.json` when you select **Save settings**
+  and after each update check; capture paths, contents and reports are excluded.
 
 Automated tests cover version ordering, missing feeds/platforms, local manifests,
 transport/repository restrictions, corruption, cancellation cleanup, executable

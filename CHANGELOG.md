@@ -8,6 +8,45 @@ and application versions follow [Semantic Versioning](https://semver.org/spec/v2
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-25
+
+Installing this update means you agree to the new terms: https://github.com/LazyAutomatar/CiscoTechSupportAnalyzer/blob/main/EULA.txt
+
+These are the terms that came with 2.5.0. If you update from 2.5.0 or earlier, you also get everything listed under the versions in between: https://github.com/LazyAutomatar/CiscoTechSupportAnalyzer/blob/main/CHANGELOG.md
+
+On Windows, the app looks a little different after an update from 2.4.0 or earlier.
+
+### Added
+- **Updates install on Linux and macOS too:** select **Download & install update** under **About & System**, as on Windows. The app checks the download, closes, puts the new version in place and opens again. If that fails, the old version stays and tells you why. To get this version from an older one on Linux or macOS, install it by hand once more.
+- **Report identity and branding** on the Reports page: an organization, a site, an assessing engineer and a logo (PNG, JPEG, BMP or WebP) for the PDF, Word and HTML reports. All of them are optional, and the app remembers them on your computer. Without them, the reports look as before. JSON exports do not change.
+
+### Changed
+- The **Reports** page has a new layout. Each section is a card of its own, and the four export buttons come first, each with a line about what the format is for. Missing commands are a list of labels, and the security and Layer 2 posture is a table with a coloured status per line.
+
+### Fixed
+- An update download no longer stops after ten minutes on a slow connection. It ends only when no data arrives for a minute.
+- The PDF report is saved when a name in it, such as a hostname or a port description, has letters or symbols that the font of the report lacks. The app takes them from the fonts of your computer.
+- **Reports** and **Alerts** no longer show the "No capture loaded" card over the page for a moment when you open them for the first time.
+
+### Removed
+- The PDF report no longer names the app version it was made with. You find the version under **About & System**.
+
+## [2.5.1] - 2026-12-25
+
+Installing this update means you agree to the new terms: https://github.com/LazyAutomatar/CiscoTechSupportAnalyzer/blob/main/EULA.txt
+
+These are the terms that came with 2.5.0. If you update from 2.4.0 or earlier, you also get everything listed under 2.5.0: https://github.com/LazyAutomatar/CiscoTechSupportAnalyzer/blob/main/CHANGELOG.md
+
+On Windows, the app looks a little different after an update from 2.4.0 or earlier.
+
+### Changed
+- **Alerts**, **Diagnostics Explorer**, **Raw evidence** and **Reports** now look the same while no capture is loaded: the page title, and one card with the same three buttons as the Dashboard: **Import capture**, **Connect over SSH** and **Load sample capture**.
+- The theme button in the title bar shows a picture and one word, **System**, **Light** or **Dark**, without "Theme:" in front of it.
+- On Linux, the minimize, maximize and close buttons are as high as the title bar.
+
+### Fixed
+- On Linux, `install.sh` now tells the desktop about the app's icon. Before, the application menu could keep the old icon until the next sign-in, or show none at all after a first installation. `uninstall.sh` does the same when it removes the icon.
+
 ## [2.5.0] - 2026-12-25
 
 Installing this update means you agree to the new terms: https://github.com/LazyAutomatar/CiscoTechSupportAnalyzer/blob/main/EULA.txt
